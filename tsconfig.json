@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "jsx": "react",
+    "types": ["node", "react"],
+    "resolveJsonModule": true,
+    "erasableSyntaxOnly": true
+  },
+  "include": ["src", "tests"]
+}

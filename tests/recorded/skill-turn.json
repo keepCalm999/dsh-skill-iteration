@@ -1,0 +1,187 @@
+{
+  "events": [
+    {
+      "type": "turn/start",
+      "data": {
+        "turn": 1
+      }
+    },
+    {
+      "type": "user/message",
+      "data": {
+        "content": [
+          {
+            "type": "text",
+            "text": "查一下表格里的实测值"
+          }
+        ],
+        "source": {
+          "kind": "user",
+          "rpcId": "id0",
+          "clientTimeZone": "Asia/Shanghai"
+        },
+        "role": "user",
+        "id": "id1"
+      }
+    },
+    {
+      "type": "assistant/message",
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool-call",
+              "id": "call_1",
+              "name": "skill",
+              "arguments": "{\"name\":\"precision\"}"
+            }
+          ],
+          "source": {
+            "kind": "model",
+            "provider": "deepseek-official",
+            "model": "deepseek-flash",
+            "replayState": {
+              "response": {
+                "kind": "deepseek-messages",
+                "version": 1,
+                "model": "deepseek-flash"
+              },
+              "blocks": [
+                {
+                  "type": "tool-call"
+                }
+              ]
+            }
+          },
+          "id": "id2"
+        },
+        "usage": {
+          "inputTokens": 100,
+          "outputTokens": 10,
+          "totalTokens": 110
+        }
+      }
+    },
+    {
+      "type": "tool/call",
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "callId": "call_1",
+        "name": "skill",
+        "arguments": "{\"name\":\"precision\"}"
+      }
+    },
+    {
+      "type": "tool/result",
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "message": {
+          "role": "tool",
+          "source": {
+            "kind": "tool",
+            "callId": "call_1"
+          },
+          "toolCallId": "call_1",
+          "content": [
+            {
+              "type": "text",
+              "text": "<skill_content name=\"precision\">\n<skill_resources>\nBase directory for this skill: DIR_PLACEHOLDER\nResolve relative paths mentioned by this skill against the base directory before using them. Load referenced resources only as needed.\n</skill_resources>\n\n<skill_instructions>\nReport the measured value.\n</skill_instructions>\n</skill_content>"
+            }
+          ],
+          "isError": false,
+          "id": "id3"
+        }
+      }
+    },
+    {
+      "type": "assistant/message",
+      "data": {
+        "turn": 1,
+        "step": 2,
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "示例原回答"
+            }
+          ],
+          "source": {
+            "kind": "model",
+            "provider": "deepseek-official",
+            "model": "deepseek-flash",
+            "replayState": {
+              "response": {
+                "kind": "deepseek-messages",
+                "version": 1,
+                "model": "deepseek-flash"
+              },
+              "blocks": [
+                {
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "id": "id4"
+        },
+        "usage": {
+          "inputTokens": 100,
+          "outputTokens": 10,
+          "totalTokens": 110
+        }
+      }
+    },
+    {
+      "type": "turn/end",
+      "data": {
+        "turn": 1,
+        "reason": {
+          "kind": "completed"
+        }
+      }
+    }
+  ],
+  "expectedSessions": [
+    { "role": "draft", "parent": "A", "message": "id4", "name": "precision" },
+    { "role": "old", "parent": "A", "message": "id4", "name": "precision" },
+    { "role": "new", "parent": "A", "message": "id4", "name": "precision" }
+  ],
+  "expected": {
+    "trace": {
+      "session": "A",
+      "message": "id4",
+      "cwd": "",
+      "answer": "示例原回答",
+      "question": "查一下表格里的实测值",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "feedback": "",
+      "loaded": [
+        {
+          "name": "precision",
+          "version": 2
+        }
+      ]
+    },
+    "timeline": {
+      "limit": 1000,
+      "turn": 1,
+      "rows": [
+        {
+          "id": 1,
+          "tool": "skill",
+          "step": 1,
+          "title": "precision · V2",
+          "input": "name = precision",
+          "status": "invoked"
+        }
+      ]
+    }
+  }
+}

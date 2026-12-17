@@ -1,0 +1,8 @@
+- insert:
+    - id: dsh-skill-iteration
+      name: dsh-skill-iteration
+      config:
+        timeoutMs: 300000
+        traceChars: 20000
+        outputTokens: 8192
+        python: python

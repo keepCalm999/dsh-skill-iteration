@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write plugins/dsh-skill-iteration/README.md
+/skill-registry-and-iteration-for-dsh:
+  en: 645be94d2664e652
+  zh: eb8b0be9dc476f8c
+/skill-registry-and-iteration-for-dsh/installation:
+  en: 2b589b6c1d795f05
+  zh: a8778e1296c44349
+/skill-registry-and-iteration-for-dsh/first-use:
+  en: 68d1d74f36d23d6f
+  zh: 5acdbfb309863f10
+/skill-registry-and-iteration-for-dsh/view-iteration-sessions:
+  en: 372455b627d499be
+  zh: 8cd3eaa8c9385a3a
+/skill-registry-and-iteration-for-dsh/compare-h5-installation-strategies:
+  en: 45713b477e633d11
+  zh: 41624590b58fd65e
+/skill-registry-and-iteration-for-dsh/scope-and-data:
+  en: 28065ab6e67faa9c
+  zh: 762502639facd292
